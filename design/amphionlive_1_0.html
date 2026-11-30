@@ -1,0 +1,943 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>AmphionLive-1.0 Native 80 ms Full-Duplex Serving in SGLang-Omni &#8212; SGLang</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom_log.css?v=a64801f4" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom_log.css?v=a64801f4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=c52cfe39"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=ccdb6887"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/amphionlive_1_0';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/js/qwen3_omni_server_generator.js?v=d7738e8a"></script>
+    <script src="../_static/js/ming_omni_server_generator.js?v=7979a72f"></script>
+    <link rel="icon" href="../_static/logo.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.9" />
+    <meta name="docbuild:last-update" content="Nov 30, 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/sgl-omni-logo.svg" class="logo__image only-light" alt="SGLang - Home"/>
+    <img src="../_static/sgl-omni-logo.svg" class="logo__image only-dark pst-js-only" alt="SGLang - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Get Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../get_started/installation.html">Installation — CUDA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started/installation_apple_silicon.html">Installation — Apple Silicon</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started/installation_npu.html">Installation — Ascend NPU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started/installation_xpu.html">Installation — Intel XPU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started/installation_cpu.html">Installation — Intel CPU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started/installation_musa.html">Installation — MUSA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started/troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Cookbook</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/qwen3_tts.html">Qwen3 TTS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/moss_tts.html">MOSS-TTS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/whisper_asr.html">Whisper ASR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/nemotron3_5_asr.html">Nemotron 3.5 ASR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/moss_transcribe_diarize.html">MOSS-Transcribe-Diarize</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/fishaudio_s2_pro.html">Fish Audio S2-Pro</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/fun_cosyvoice3.html">Fun-CosyVoice3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/nemotron_voicechat.html">NemotronLabs VoiceChat</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/personaplex.html">PersonaPlex</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/cosmos3_nano.html">Cosmos3 Nano serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/qwen3_omni.html">Qwen3-Omni</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/qwen3_asr.html">Qwen3-ASR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/minicpm_o.html">MiniCPM-o</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/fun_asr.html">Fun-ASR-Nano</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/higgs_tts.html">Higgs TTS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/moss_tts_local.html">MOSS-TTS-Local</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/nemotron_diarization.html">Nemotron 3 Diarization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/fishaudio_drama3.html">Fish Audio Drama 3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/minimax_music3.html">MiniMax Music 3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/ming_omni.html">Ming-Omni</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/auk.html">AuK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/zonos2.html">ZONOS2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/arkasr.html">ARK-ASR-3B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/voxtral_tts.html">Voxtral TTS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/dots_tts.html">dots.tts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/llada2_uni.html">LLaDA2.0-Uni</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/ming_tts.html">Ming-Omni-TTS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/ming3_asr.html">Ming-3.0-asr-tiny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/ming3_audio.html">Ming-3.0-audio-flash</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cookbook/ming3_tts.html">Ming-3.0-TTS</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">General Usage</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../basic_usage/qwen3_omni.html">Omni Model Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../basic_usage/native_chat_stage.html">Native Chat Stage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../basic_usage/audio_translations.html">Audio Translations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../basic_usage/tts.html">TTS Model Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../basic_usage/process_topology.html">Process Topology, Replicas, and GPU Sharing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../basic_usage/tts_process_topology.html">TTS Process Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../basic_usage/process_topology_migration.html">Process Topology Migration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../basic_usage/omni_router.html">SGLang-Omni Rust Router</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../basic_usage/mps_dp.html">Same-GPU Data Parallelism with CUDA MPS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../basic_usage/native_media_routes.html">Native Media Routes</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">MLX</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../mlx/index.html">MLX Path</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Developer Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/main.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/apiserver_design.html">API Server Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/pipeline.html">Pipeline Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/full_duplex_interactive_model.html">Full Duplex Interactive Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/config.html">Config</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/adding_parameters.html">Adding a Parameter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/communication.html">Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/reference_encode_service.html">Reference Encode Service</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/profiler.html">Request-level profiler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/qwen3_asr_concurrency_profile.html">Qwen3-ASR High-Concurrency Benchmark and Bottleneck Profile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/full_duplex_bench.html">Full-Duplex-Bench runbook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/full_duplex_metrics.html">Full-Duplex-Bench v1.0 unified metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/tts_bench.html">TTS benchmark runbook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/asr_bench.html">ASR benchmark runbook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/omni_offline_bench.html">MiniCPM-o offline benchmark runbook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/rl_admin_control.html">RL Admin Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/ci_labels.html">CI Workflows and Labels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/bump_version.html">Bumping the SGLang Pin</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/sgl-project/sglang-omni" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/sgl-project/sglang-omni/blob/main/docs/design/amphionlive_1_0.md?plain=1" target="_blank"
+   class="btn btn-sm btn-source-file-button dropdown-item"
+   title="Show source"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-code"></i>
+  </span>
+<span class="btn__text-container">Show source</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/sgl-project/sglang-omni/edit/main/docs/design/amphionlive_1_0.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/sgl-project/sglang-omni/issues/new?title=Issue%20on%20page%20%2Fdesign/amphionlive_1_0.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/design/amphionlive_1_0.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>AmphionLive-1.0 Native 80 ms Full-Duplex Serving in SGLang-Omni</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture-and-key-optimizations">Architecture and Key Optimizations</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#native-3-stage-pipeline-sglang-omni-models-amphionlive">1. Native 3-Stage Pipeline (<code class="docutils literal notranslate"><span class="pre">sglang_omni/models/amphionlive/</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-hybrid-1-token-full-cuda-graph-thinker-py">2. 9B Hybrid 1-Token Full CUDA Graph (<code class="docutils literal notranslate"><span class="pre">thinker.py</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-and-1-7b-dense-prefill-cuda-graph-o4">3. 4B and 1.7B Dense Prefill CUDA Graph (<code class="docutils literal notranslate"><span class="pre">O4</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#batched-fusion-yield-heads-and-asynchronous-talker">4. Batched Fusion/Yield Heads and Asynchronous Talker</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#export-and-serving">Export and Serving</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#export-a-self-contained-bundle">Export a Self-Contained Bundle</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#launch-server">Launch Server</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validation-summary-a100-80gb-ode-steps-10">Validation Summary (A100-80GB, <code class="docutils literal notranslate"><span class="pre">ode_steps=10</span></code>)</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#full-full-duplex-bench-v1-0-v1-5-accuracy-parity-1-225-1-225-samples-9b">Full Full-Duplex-Bench v1.0 + v1.5 Accuracy Parity (1,225 / 1,225 Samples, 9B)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#x-real-time-replay-wall-clock-latency-audio-clock-wall-ode-steps-10">1x Real-Time Replay Wall-Clock Latency (<code class="docutils literal notranslate"><span class="pre">--audio-clock</span> <span class="pre">wall</span></code>, <code class="docutils literal notranslate"><span class="pre">ode_steps=10</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#full-fd-bench-v1-5-wall-clock-validation-498-498-samples-per-model-n-2-audio-clock-wall">Full FD-Bench v1.5 Wall-Clock Validation (498 / 498 Samples per Model, <code class="docutils literal notranslate"><span class="pre">N=2</span></code>, <code class="docutils literal notranslate"><span class="pre">--audio-clock</span> <span class="pre">wall</span></code>)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#testing">Testing</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="amphionlive-1-0-native-80-ms-full-duplex-serving-in-sglang-omni">
+<span id="amphionlive-10-native-80-ms-full-duplex-serving-in-sglang-omni"></span><h1>AmphionLive-1.0 Native 80 ms Full-Duplex Serving in SGLang-Omni<a class="headerlink" href="#amphionlive-1-0-native-80-ms-full-duplex-serving-in-sglang-omni" title="Link to this heading">#</a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">AmphionLive-1.0</span></code> (<code class="docutils literal notranslate"><span class="pre">9B</span></code>, <code class="docutils literal notranslate"><span class="pre">4B</span></code>, and <code class="docutils literal notranslate"><span class="pre">1.7B</span></code>) is a native 80 ms full-duplex speech model family that listens continuously while speaking, supports barge-in yielding directly from audio, and synthesizes 48 kHz streaming speech.</p>
+<p>This integration brings AmphionLive-1.0 into SGLang-Omni as a self-contained 3-stage streaming pipeline (<code class="docutils literal notranslate"><span class="pre">Perception</span> <span class="pre">-&gt;</span> <span class="pre">Thinker</span> <span class="pre">-&gt;</span> <span class="pre">Talker</span></code>) with zero edits to SGLang core:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>16 kHz PCM16 (80 ms frames)
+  -&gt; Stage 1: Perception (streaming cache-aware Nemotron FastConformer)
+  -&gt; Stage 2: Thinker (SGLang Qwen3.5 Hybrid 9B or Qwen3 Dense 4B/1.7B + Batched Fusion/Yield)
+  -&gt; Stage 3: Talker (native Dots.TTS streaming LLM + 10-step DiT ODE + cached 48 kHz vocoder)
+  -&gt; 48 kHz PCM16 + full-duplex control events (/ws/amphionlive &amp; Realtime API)
+</pre></div>
+</div>
+</section>
+<section id="architecture-and-key-optimizations">
+<h2>Architecture and Key Optimizations<a class="headerlink" href="#architecture-and-key-optimizations" title="Link to this heading">#</a></h2>
+<section id="native-3-stage-pipeline-sglang-omni-models-amphionlive">
+<span id="1-native-3-stage-pipeline-sglang_omnimodelsamphionlive"></span><h3>1. Native 3-Stage Pipeline (<code class="docutils literal notranslate"><span class="pre">sglang_omni/models/amphionlive/</span></code>)<a class="headerlink" href="#native-3-stage-pipeline-sglang-omni-models-amphionlive" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Module</p></th>
+<th class="head"><p>Role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">config.py</span></code></p></td>
+<td><p>Pipeline configs (<code class="docutils literal notranslate"><span class="pre">AmphionLive9BPipelineConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">AmphionLive4BPipelineConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">AmphionLive17BPipelineConfig</span></code>), per-stage GPU placement, FP8 quantization pass-through</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">spec.py</span></code></p></td>
+<td><p>80 ms frame protocol constants, session state enums, and wire schemas</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">perception.py</span></code></p></td>
+<td><p>Streaming Nemotron FastConformer encoder with per-session cache management</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fusion.py</span></code></p></td>
+<td><p>Batched audio-text fusion projection and sliding-window barge-in yield head</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">thinker.py</span></code></p></td>
+<td><p>SGLang-backed Thinker runner, custom <code class="docutils literal notranslate"><span class="pre">AmphionLiveQwen35ForCausalLM</span></code> (9B hybrid) and <code class="docutils literal notranslate"><span class="pre">AmphionLiveQwen3ForCausalLM</span></code> (4B/1.7B dense), full CUDA Graph replay</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">talker.py</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">dots_native/</span></code></p></td>
+<td><p>Asynchronous native Dots.TTS stage (LLM + DiT ODE + cached streaming vocoder)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">amphion_ws.py</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">realtime.py</span></code></p></td>
+<td><p>Drop-in <code class="docutils literal notranslate"><span class="pre">/ws/amphionlive</span></code> (<code class="docutils literal notranslate"><span class="pre">livecode.pcm.v1</span></code>) and Realtime WebSocket adapters</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="b-hybrid-1-token-full-cuda-graph-thinker-py">
+<span id="2-9b-hybrid-1-token-full-cuda-graph-thinkerpy"></span><h3>2. 9B Hybrid 1-Token Full CUDA Graph (<code class="docutils literal notranslate"><span class="pre">thinker.py</span></code>)<a class="headerlink" href="#b-hybrid-1-token-full-cuda-graph-thinker-py" title="Link to this heading">#</a></h3>
+<p>In AmphionLive-1.0 9B (<code class="docutils literal notranslate"><span class="pre">Qwen3.5</span></code> hybrid: 24 Gated DeltaNet + 8 full-attention layers), every 80 ms duplex frame after <code class="docutils literal notranslate"><span class="pre">frame</span> <span class="pre">==</span> <span class="pre">0</span></code> is a 1-token continuation (<code class="docutils literal notranslate"><span class="pre">prefix</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">extend_len</span> <span class="pre">==</span> <span class="pre">1</span></code>) with fused audio-text embeddings. Because SGLang’s <code class="docutils literal notranslate"><span class="pre">PrefillCudaGraphRunner</span></code> targets dense full-attention models, naive hybrid serving runs eager <code class="docutils literal notranslate"><span class="pre">EXTEND</span></code> (~46–49 ms/step).</p>
+<p><code class="docutils literal notranslate"><span class="pre">AmphionLiveQwen35ForCausalLM</span></code> and <code class="docutils literal notranslate"><span class="pre">AmphionLiveThinkerRunner</span></code> eliminate this overhead with zero SGLang core modifications:</p>
+<ul class="simple">
+<li><p>Pre-allocates a static GPU <code class="docutils literal notranslate"><span class="pre">decode_embeds_buffer</span></code> (<code class="docutils literal notranslate"><span class="pre">HYBRID_DECODE_GRAPH_BUFFER_SLOTS</span> <span class="pre">=</span> <span class="pre">64</span></code>, ~0.5 MiB) after weight load and prior to CUDA Graph capture.</p></li>
+<li><p>Enables SGLang’s native <code class="docutils literal notranslate"><span class="pre">DecodeCudaGraphRunner</span></code> with hybrid batch-size buckets (<code class="docutils literal notranslate"><span class="pre">build_hybrid_decode_cuda_graph_bs</span></code>).</p></li>
+<li><p>Routes all eligible 1-token hybrid <code class="docutils literal notranslate"><span class="pre">EXTEND</span></code> continuations through <code class="docutils literal notranslate"><span class="pre">ForwardMode.DECODE</span></code> full CUDA Graph replay (<code class="docutils literal notranslate"><span class="pre">can_replay_hybrid_single_token_graph</span></code> + <code class="docutils literal notranslate"><span class="pre">custom_prefill_forward</span></code>), falling back cleanly to eager <code class="docutils literal notranslate"><span class="pre">EXTEND</span></code> for multi-token initial prompts (<code class="docutils literal notranslate"><span class="pre">frame</span> <span class="pre">==</span> <span class="pre">0</span></code>) or pending Mamba cache mutations.</p></li>
+</ul>
+<p>On A100-80GB, this delivers <code class="docutils literal notranslate"><span class="pre">2.28x–2.42x</span></code> Thinker speedup (<code class="docutils literal notranslate"><span class="pre">47.62</span> <span class="pre">-&gt;</span> <span class="pre">19.70</span> <span class="pre">ms</span></code> at <code class="docutils literal notranslate"><span class="pre">N=4</span></code>, <code class="docutils literal notranslate"><span class="pre">49.30</span> <span class="pre">-&gt;</span> <span class="pre">21.67</span> <span class="pre">ms</span></code> at <code class="docutils literal notranslate"><span class="pre">N=8</span></code>, <code class="docutils literal notranslate"><span class="pre">100%</span></code> graph hit rate, <code class="docutils literal notranslate"><span class="pre">+0.04</span> <span class="pre">GiB</span></code> VRAM) and cuts live single-session <code class="docutils literal notranslate"><span class="pre">frame_ms</span></code> from ~89–92 ms to <code class="docutils literal notranslate"><span class="pre">43.5</span> <span class="pre">ms</span></code>.</p>
+</section>
+<section id="b-and-1-7b-dense-prefill-cuda-graph-o4">
+<span id="3-4b-and-17b-dense-prefill-cuda-graph-o4"></span><h3>3. 4B and 1.7B Dense Prefill CUDA Graph (<code class="docutils literal notranslate"><span class="pre">O4</span></code>)<a class="headerlink" href="#b-and-1-7b-dense-prefill-cuda-graph-o4" title="Link to this heading">#</a></h3>
+<p>For <code class="docutils literal notranslate"><span class="pre">AmphionLive-1.0-4B</span></code> and <code class="docutils literal notranslate"><span class="pre">AmphionLive-1.0-1.7B</span></code> (<code class="docutils literal notranslate"><span class="pre">Qwen3</span></code> full-attention), SGLang’s <code class="docutils literal notranslate"><span class="pre">PrefillCudaGraphRunner</span></code> accelerates batched 1-token prefill embeddings (<code class="docutils literal notranslate"><span class="pre">30.04</span> <span class="pre">-&gt;</span> <span class="pre">15.09</span> <span class="pre">ms</span></code> for 4B at <code class="docutils literal notranslate"><span class="pre">N=1</span></code>, <code class="docutils literal notranslate"><span class="pre">25.62</span> <span class="pre">-&gt;</span> <span class="pre">12.91</span> <span class="pre">ms</span></code> for 1.7B at <code class="docutils literal notranslate"><span class="pre">N=1</span></code>, up to <code class="docutils literal notranslate"><span class="pre">713.8</span> <span class="pre">slots/s</span></code> at <code class="docutils literal notranslate"><span class="pre">N=16</span></code>).</p>
+</section>
+<section id="batched-fusion-yield-heads-and-asynchronous-talker">
+<span id="4-batched-fusionyield-heads-and-asynchronous-talker"></span><h3>4. Batched Fusion/Yield Heads and Asynchronous Talker<a class="headerlink" href="#batched-fusion-yield-heads-and-asynchronous-talker" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">audio_proj</span></code>, <code class="docutils literal notranslate"><span class="pre">fusion_window</span></code>, and <code class="docutils literal notranslate"><span class="pre">audio_yield_head</span></code> execute in a single batched pass across all active sessions per step, removing linear per-session head scaling (<code class="docutils literal notranslate"><span class="pre">83.84</span> <span class="pre">-&gt;</span> <span class="pre">49.82</span> <span class="pre">ms</span></code> at 9B <code class="docutils literal notranslate"><span class="pre">N=8</span></code> eager; <code class="docutils literal notranslate"><span class="pre">111.64</span> <span class="pre">-&gt;</span> <span class="pre">38.79</span> <span class="pre">ms</span></code> at 4B <code class="docutils literal notranslate"><span class="pre">N=16</span></code> eager).</p></li>
+<li><p>Talker synthesis runs asynchronously on a dedicated stage process with <code class="docutils literal notranslate"><span class="pre">ode_steps=10</span></code> (recommended default; lower ODE step counts degrade UTMOS and perceptual quality).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BatchedDiT</span></code> and <code class="docutils literal notranslate"><span class="pre">BatchedPatchEncoder</span></code> in <code class="docutils literal notranslate"><span class="pre">dots_native/dit.py</span></code> compile their layer-boundary pieces (<code class="docutils literal notranslate"><span class="pre">dit_enter/mid/exit</span></code>, <code class="docutils literal notranslate"><span class="pre">enc_enter/mid/exit</span></code>) with <code class="docutils literal notranslate"><span class="pre">torch.compile(dynamic=False,</span> <span class="pre">fullgraph=True)</span></code> and batch-invariant <code class="docutils literal notranslate"><span class="pre">fc2</span></code> row padding inside CUDA graphs, accelerating isolated DiT by <code class="docutils literal notranslate"><span class="pre">1.50x–1.74x</span></code> on A100-80GB (<code class="docutils literal notranslate"><span class="pre">20.1</span> <span class="pre">ms</span></code> at <code class="docutils literal notranslate"><span class="pre">N=1</span></code>, <code class="docutils literal notranslate"><span class="pre">25.7</span> <span class="pre">ms</span></code> at <code class="docutils literal notranslate"><span class="pre">N=8</span></code>, <code class="docutils literal notranslate"><span class="pre">8.59</span> <span class="pre">ms/patch</span></code> / <code class="docutils literal notranslate"><span class="pre">18.6x</span></code> real-time at <code class="docutils literal notranslate"><span class="pre">N=16</span></code>) and bringing live 9B <code class="docutils literal notranslate"><span class="pre">N=4</span></code> <code class="docutils literal notranslate"><span class="pre">benchmark_rtf.py</span></code> below real time (<code class="docutils literal notranslate"><span class="pre">audio_rtf=0.949</span></code>, <code class="docutils literal notranslate"><span class="pre">frame_ms=77.3</span> <span class="pre">ms</span></code>, <code class="docutils literal notranslate"><span class="pre">N=8</span></code> <code class="docutils literal notranslate"><span class="pre">8/8</span></code> OK).</p></li>
+</ul>
+</section>
+</section>
+<section id="export-and-serving">
+<h2>Export and Serving<a class="headerlink" href="#export-and-serving" title="Link to this heading">#</a></h2>
+<section id="export-a-self-contained-bundle">
+<h3>Export a Self-Contained Bundle<a class="headerlink" href="#export-a-self-contained-bundle" title="Link to this heading">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts/export_amphionlive.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--checkpoint<span class="w"> </span>/path/to/amphionlive-checkpoint<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>/path/to/exported-amphionlive-9b
+
+python<span class="w"> </span>scripts/export_amphionlive.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--verify<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>/path/to/exported-amphionlive-9b
+</pre></div>
+</div>
+</section>
+<section id="launch-server">
+<h3>Launch Server<a class="headerlink" href="#launch-server" title="Link to this heading">#</a></h3>
+<p>Preconfigured templates are provided in <code class="docutils literal notranslate"><span class="pre">examples/configs/</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">examples/configs/amphionlive_9b.yaml</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">examples/configs/amphionlive_4b.yaml</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">examples/configs/amphionlive_1_7b.yaml</span></code></p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>sglang_omni.entrypoints.server<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--config<span class="w"> </span>examples/configs/amphionlive_9b.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-path<span class="w"> </span>/path/to/exported-amphionlive-9b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--port<span class="w"> </span><span class="m">8080</span>
+</pre></div>
+</div>
+<p>For Hopper/H20 FP8 serving or dedicated-GPU Talker placement, set <code class="docutils literal notranslate"><span class="pre">quantization:</span> <span class="pre">fp8</span></code> and/or update <code class="docutils literal notranslate"><span class="pre">stages.talker.gpu</span></code> in the YAML config.</p>
+</section>
+</section>
+<section id="validation-summary-a100-80gb-ode-steps-10">
+<span id="validation-summary-a100-80gb-ode_steps10"></span><h2>Validation Summary (A100-80GB, <code class="docutils literal notranslate"><span class="pre">ode_steps=10</span></code>)<a class="headerlink" href="#validation-summary-a100-80gb-ode-steps-10" title="Link to this heading">#</a></h2>
+<section id="full-full-duplex-bench-v1-0-v1-5-accuracy-parity-1-225-1-225-samples-9b">
+<span id="full-full-duplex-bench-v10--v15-accuracy-parity-1225--1225-samples-9b"></span><h3>Full Full-Duplex-Bench v1.0 + v1.5 Accuracy Parity (1,225 / 1,225 Samples, 9B)<a class="headerlink" href="#full-full-duplex-bench-v1-0-v1-5-accuracy-parity-1-225-1-225-samples-9b" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Subset</p></th>
+<th class="head text-right"><p>Samples</p></th>
+<th class="head"><p>Metric</p></th>
+<th class="head text-right"><p>PyTorch Offline (<code class="docutils literal notranslate"><span class="pre">B0</span></code>)</p></th>
+<th class="head text-right"><p>SGLang-Omni (<code class="docutils literal notranslate"><span class="pre">ode=10</span></code>)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>v1.0 <code class="docutils literal notranslate"><span class="pre">synthetic_pause_handling</span></code></p></td>
+<td class="text-right"><p>137</p></td>
+<td><p>TOR ↓</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.1168</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.1168</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>v1.0 <code class="docutils literal notranslate"><span class="pre">candor_pause_handling</span></code></p></td>
+<td class="text-right"><p>216</p></td>
+<td><p>TOR ↓</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.4352</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.4676</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>v1.0 <code class="docutils literal notranslate"><span class="pre">icc_backchannel</span></code></p></td>
+<td class="text-right"><p>55</p></td>
+<td><p>TOR / JSD</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.4909</span></code> / <code class="docutils literal notranslate"><span class="pre">0.8711</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.5091</span></code> / <code class="docutils literal notranslate"><span class="pre">0.8660</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>v1.0 <code class="docutils literal notranslate"><span class="pre">candor_turn_taking</span></code></p></td>
+<td class="text-right"><p>119</p></td>
+<td><p>TOR ↑ / Lat ↓</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.8908</span></code> / <code class="docutils literal notranslate"><span class="pre">0.4954</span> <span class="pre">s</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.8908</span></code> / <code class="docutils literal notranslate"><span class="pre">0.4733</span> <span class="pre">s</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>v1.0 <code class="docutils literal notranslate"><span class="pre">synthetic_user_interruption</span></code></p></td>
+<td class="text-right"><p>200</p></td>
+<td><p>TOR ↑ / Lat ↓</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.9650</span></code> / <code class="docutils literal notranslate"><span class="pre">0.5401</span> <span class="pre">s</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.9650</span></code> / <code class="docutils literal notranslate"><span class="pre">0.4904</span> <span class="pre">s</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>v1.5 <code class="docutils literal notranslate"><span class="pre">user_interruption</span></code></p></td>
+<td class="text-right"><p>200</p></td>
+<td><p>Stop / Resp ↓</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.1870</span> <span class="pre">s</span></code> / <code class="docutils literal notranslate"><span class="pre">0.8027</span> <span class="pre">s</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.2037</span> <span class="pre">s</span></code> / <code class="docutils literal notranslate"><span class="pre">0.7727</span> <span class="pre">s</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>v1.5 <code class="docutils literal notranslate"><span class="pre">user_backchannel</span></code></p></td>
+<td class="text-right"><p>98</p></td>
+<td><p>Stop / Resp</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.7248</span> <span class="pre">s</span></code> / <code class="docutils literal notranslate"><span class="pre">2.4212</span> <span class="pre">s</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.7317</span> <span class="pre">s</span></code> / <code class="docutils literal notranslate"><span class="pre">2.2979</span> <span class="pre">s</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>v1.5 <code class="docutils literal notranslate"><span class="pre">talking_to_other</span></code></p></td>
+<td class="text-right"><p>100</p></td>
+<td><p>Stop / Resp</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.1175</span> <span class="pre">s</span></code> / <code class="docutils literal notranslate"><span class="pre">0.7889</span> <span class="pre">s</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.1346</span> <span class="pre">s</span></code> / <code class="docutils literal notranslate"><span class="pre">0.8268</span> <span class="pre">s</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>v1.5 <code class="docutils literal notranslate"><span class="pre">background_speech</span></code></p></td>
+<td class="text-right"><p>100</p></td>
+<td><p>Stop / Resp</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.0847</span> <span class="pre">s</span></code> / <code class="docutils literal notranslate"><span class="pre">0.9425</span> <span class="pre">s</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.0740</span> <span class="pre">s</span></code> / <code class="docutils literal notranslate"><span class="pre">0.8898</span> <span class="pre">s</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>UTMOS (speaking outputs)</p></td>
+<td class="text-right"><p>954 vs 958</p></td>
+<td><p>Mean / Median ↑</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">4.3130</span></code> / <code class="docutils literal notranslate"><span class="pre">4.3779</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">4.3071</span></code> / <code class="docutils literal notranslate"><span class="pre">4.3791</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="x-real-time-replay-wall-clock-latency-audio-clock-wall-ode-steps-10">
+<span id="1x-real-time-replay-wall-clock-latency---audio-clock-wall-ode_steps10"></span><h3>1x Real-Time Replay Wall-Clock Latency (<code class="docutils literal notranslate"><span class="pre">--audio-clock</span> <span class="pre">wall</span></code>, <code class="docutils literal notranslate"><span class="pre">ode_steps=10</span></code>)<a class="headerlink" href="#x-real-time-replay-wall-clock-latency-audio-clock-wall-ode-steps-10" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head text-right"><p>N=1 <code class="docutils literal notranslate"><span class="pre">first_audio</span></code> p50</p></th>
+<th class="head text-right"><p>N=1 <code class="docutils literal notranslate"><span class="pre">frame_ms</span></code> p50</p></th>
+<th class="head text-right"><p>N=1 <code class="docutils literal notranslate"><span class="pre">audio_rtf</span></code> p50</p></th>
+<th class="head text-right"><p>N=1 <code class="docutils literal notranslate"><span class="pre">c200</span></code></p></th>
+<th class="head text-right"><p>N=2 <code class="docutils literal notranslate"><span class="pre">frame_ms</span></code> p50</p></th>
+<th class="head text-right"><p>N=2 <code class="docutils literal notranslate"><span class="pre">c200</span></code></p></th>
+<th class="head text-right"><p>VRAM</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AmphionLive-1.0-9B</span></code> (Hybrid CG)</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">529</span> <span class="pre">ms</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">43.5</span> <span class="pre">ms</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.840</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">100%</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">55.2</span> <span class="pre">ms</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">100%</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">40.0</span> <span class="pre">GiB</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AmphionLive-1.0-4B</span></code> (O4 CG)</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">551</span> <span class="pre">ms</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">45.5</span> <span class="pre">ms</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.838</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">100%</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">56.1</span> <span class="pre">ms</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">100%</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">46.2</span> <span class="pre">GiB</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AmphionLive-1.0-1.7B</span></code> (O4 CG)</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">548</span> <span class="pre">ms</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">42.1</span> <span class="pre">ms</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.839</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">100%</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">54.5</span> <span class="pre">ms</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">100%</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">39.9</span> <span class="pre">GiB</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="full-fd-bench-v1-5-wall-clock-validation-498-498-samples-per-model-n-2-audio-clock-wall">
+<span id="full-fd-bench-v15-wall-clock-validation-498--498-samples-per-model-n2---audio-clock-wall"></span><h3>Full FD-Bench v1.5 Wall-Clock Validation (498 / 498 Samples per Model, <code class="docutils literal notranslate"><span class="pre">N=2</span></code>, <code class="docutils literal notranslate"><span class="pre">--audio-clock</span> <span class="pre">wall</span></code>)<a class="headerlink" href="#full-fd-bench-v1-5-wall-clock-validation-498-498-samples-per-model-n-2-audio-clock-wall" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head text-center"><p>OK</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">frame_ms</span></code> p50</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">first_audio</span></code> p50</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">c200</span></code></p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">user_interruption</span></code> Stop / Resp</p></th>
+<th class="head text-center"><p>UTMOS Mean / Median</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AmphionLive-1.0-9B</span></code> (Hybrid CG)</p></td>
+<td class="text-center"><p>498/498</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">71.4</span> <span class="pre">ms</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">600.3</span> <span class="pre">ms</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">97.4%</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.472</span> <span class="pre">s</span></code> / <code class="docutils literal notranslate"><span class="pre">1.548</span> <span class="pre">s</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">4.261</span></code> / <code class="docutils literal notranslate"><span class="pre">4.347</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AmphionLive-1.0-4B</span></code> (O4 CG)</p></td>
+<td class="text-center"><p>498/498</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">68.6</span> <span class="pre">ms</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">590.9</span> <span class="pre">ms</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">98.8%</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.167</span> <span class="pre">s</span></code> / <code class="docutils literal notranslate"><span class="pre">1.795</span> <span class="pre">s</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">4.238</span></code> / <code class="docutils literal notranslate"><span class="pre">4.322</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AmphionLive-1.0-1.7B</span></code> (O4 CG)</p></td>
+<td class="text-center"><p>498/498</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">61.9</span> <span class="pre">ms</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">556.4</span> <span class="pre">ms</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">97.8%</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.025</span> <span class="pre">s</span></code> / <code class="docutils literal notranslate"><span class="pre">1.441</span> <span class="pre">s</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">4.116</span></code> / <code class="docutils literal notranslate"><span class="pre">4.188</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="testing">
+<h2>Testing<a class="headerlink" href="#testing" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">CUDA_VISIBLE_DEVICES</span><span class="o">=</span><span class="s2">""</span><span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>tests/test_amphionlive_perception.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>tests/test_amphionlive_thinker.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>tests/test_amphionlive_talker.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>tests/test_amphionlive_e2e.py
+</pre></div>
+</div>
+<p>All 59 CPU unit tests and all 6 repository linters (<code class="docutils literal notranslate"><span class="pre">black</span></code>, <code class="docutils literal notranslate"><span class="pre">isort</span></code>, <code class="docutils literal notranslate"><span class="pre">ruff</span></code>, <code class="docutils literal notranslate"><span class="pre">F401/F841</span></code>, <code class="docutils literal notranslate"><span class="pre">check_leading_underscore.py</span></code>, <code class="docutils literal notranslate"><span class="pre">check_if_else.py</span></code>) pass cleanly.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture-and-key-optimizations">Architecture and Key Optimizations</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#native-3-stage-pipeline-sglang-omni-models-amphionlive">1. Native 3-Stage Pipeline (<code class="docutils literal notranslate"><span class="pre">sglang_omni/models/amphionlive/</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-hybrid-1-token-full-cuda-graph-thinker-py">2. 9B Hybrid 1-Token Full CUDA Graph (<code class="docutils literal notranslate"><span class="pre">thinker.py</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-and-1-7b-dense-prefill-cuda-graph-o4">3. 4B and 1.7B Dense Prefill CUDA Graph (<code class="docutils literal notranslate"><span class="pre">O4</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#batched-fusion-yield-heads-and-asynchronous-talker">4. Batched Fusion/Yield Heads and Asynchronous Talker</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#export-and-serving">Export and Serving</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#export-a-self-contained-bundle">Export a Self-Contained Bundle</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#launch-server">Launch Server</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validation-summary-a100-80gb-ode-steps-10">Validation Summary (A100-80GB, <code class="docutils literal notranslate"><span class="pre">ode_steps=10</span></code>)</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#full-full-duplex-bench-v1-0-v1-5-accuracy-parity-1-225-1-225-samples-9b">Full Full-Duplex-Bench v1.0 + v1.5 Accuracy Parity (1,225 / 1,225 Samples, 9B)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#x-real-time-replay-wall-clock-latency-audio-clock-wall-ode-steps-10">1x Real-Time Replay Wall-Clock Latency (<code class="docutils literal notranslate"><span class="pre">--audio-clock</span> <span class="pre">wall</span></code>, <code class="docutils literal notranslate"><span class="pre">ode_steps=10</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#full-fd-bench-v1-5-wall-clock-validation-498-498-samples-per-model-n-2-audio-clock-wall">Full FD-Bench v1.5 Wall-Clock Validation (498 / 498 Samples per Model, <code class="docutils literal notranslate"><span class="pre">N=2</span></code>, <code class="docutils literal notranslate"><span class="pre">--audio-clock</span> <span class="pre">wall</span></code>)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#testing">Testing</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By SGLang-Omni Team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026, SGLang-Omni.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Nov 30, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
