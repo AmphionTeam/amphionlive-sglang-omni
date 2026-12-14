@@ -366,9 +366,41 @@ class AmphionLiveQwen3ForCausalLM(Qwen3ForCausalLM):
     ) -> None:
         super().__init__(config=config, quant_config=quant_config, prefix=prefix)
         self.pending_decode_embeds: torch.Tensor | None = None
+        self.decode_embeds_buffer: torch.Tensor | None = None
+
+    def ensure_decode_embeds_buffer(self, max_batch_size: int) -> torch.Tensor:
+        """Allocate or reuse the static GPU decode embedding buffer for CUDA graphs."""
+        embed_weight = self.get_input_embeddings().weight
+        target_slots = max(1, int(max_batch_size))
+        if (
+            self.decode_embeds_buffer is None
+            or self.decode_embeds_buffer.shape[0] < target_slots
+            or self.decode_embeds_buffer.device != embed_weight.device
+            or self.decode_embeds_buffer.dtype != embed_weight.dtype
+        ):
+            self.decode_embeds_buffer = torch.zeros(
+                (target_slots, int(embed_weight.shape[1])),
+                dtype=embed_weight.dtype,
+                device=embed_weight.device,
+            )
+        else:
+            pass
+        return self.decode_embeds_buffer
 
     def set_decode_input_embeds(self, decode_embeds: torch.Tensor | None) -> None:
-        self.pending_decode_embeds = decode_embeds
+        if decode_embeds is None:
+            self.pending_decode_embeds = None
+        elif (
+            self.decode_embeds_buffer is not None
+            and decode_embeds.shape[0] <= self.decode_embeds_buffer.shape[0]
+            and decode_embeds.device == self.decode_embeds_buffer.device
+        ):
+            self.decode_embeds_buffer[: decode_embeds.shape[0]].copy_(
+                decode_embeds.to(dtype=self.decode_embeds_buffer.dtype)
+            )
+            self.pending_decode_embeds = self.decode_embeds_buffer
+        else:
+            self.pending_decode_embeds = decode_embeds
 
     @torch.no_grad()
     def forward(
@@ -389,13 +421,22 @@ class AmphionLiveQwen3ForCausalLM(Qwen3ForCausalLM):
             )
         else:
             pass
-        if (
-            forward_batch.forward_mode.is_decode()
-            and self.pending_decode_embeds is not None
-        ):
-            resolved_embeds: torch.Tensor | None = self.pending_decode_embeds[
-                : input_ids.shape[0]
-            ]
+        if forward_batch.forward_mode.is_decode():
+            if (
+                self.decode_embeds_buffer is not None
+                and input_ids.shape[0] <= self.decode_embeds_buffer.shape[0]
+                and (
+                    self.pending_decode_embeds is self.decode_embeds_buffer
+                    or self.pending_decode_embeds is None
+                )
+            ):
+                resolved_embeds: torch.Tensor | None = self.decode_embeds_buffer[
+                    : input_ids.shape[0]
+                ]
+            elif self.pending_decode_embeds is not None:
+                resolved_embeds = self.pending_decode_embeds[: input_ids.shape[0]]
+            else:
+                resolved_embeds = input_embeds
         else:
             resolved_embeds = input_embeds
         if omni_prefill_rids is not None and len(omni_prefill_rids) == 0:
@@ -422,6 +463,10 @@ class AmphionLiveQwen3ForCausalLM(Qwen3ForCausalLM):
                     yield name, loaded_weight
 
         super().load_weights(backbone_weights())
+        if hasattr(self, "model"):
+            self.ensure_decode_embeds_buffer(HYBRID_DECODE_GRAPH_BUFFER_SLOTS)
+        else:
+            pass
 
 
 AmphionLiveBackboneModel = AmphionLiveQwen35ForCausalLM | AmphionLiveQwen3ForCausalLM

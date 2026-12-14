@@ -1138,6 +1138,74 @@ def test_hybrid_single_token_prefill_routes_through_decode_cuda_graph() -> None:
     assert model.pending_decode_embeds is model.decode_embeds_buffer
 
 
+def test_qwen3_static_decode_embeds_buffer_for_cuda_graph(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Qwen3 backbones reuse a static decode_embeds_buffer across CUDA-graph capture and replay."""
+    from types import SimpleNamespace
+
+    from sglang.srt.model_executor.forward_batch_info import ForwardMode
+    from sglang.srt.models.qwen3 import Qwen3ForCausalLM
+
+    class StubQwen3Model(AmphionLiveQwen3ForCausalLM):
+        def __init__(self) -> None:
+            torch.nn.Module.__init__(self)
+            self.embed = torch.nn.Embedding(32, 16)
+            self.pending_decode_embeds = None
+            self.decode_embeds_buffer = None
+
+        def get_input_embeddings(self) -> torch.nn.Embedding:
+            return self.embed
+
+    model = StubQwen3Model()
+    buf = model.ensure_decode_embeds_buffer(8)
+    assert buf.shape == (8, 16)
+    buf_ptr = buf.data_ptr()
+
+    seen_embeds: list[torch.Tensor | None] = []
+
+    def fake_super_forward(
+        self: Qwen3ForCausalLM,
+        input_ids: torch.Tensor,
+        positions: torch.Tensor,
+        forward_batch: object,
+        input_embeds: torch.Tensor | None = None,
+        **kwargs: object,
+    ) -> torch.Tensor:
+        seen_embeds.append(input_embeds)
+        return torch.zeros((input_ids.shape[0], 32))
+
+    monkeypatch.setattr(Qwen3ForCausalLM, "forward", fake_super_forward)
+
+    decode_batch = SimpleNamespace(forward_mode=ForwardMode.DECODE)
+    extend_batch = SimpleNamespace(forward_mode=ForwardMode.EXTEND)
+    ids = torch.zeros(2, dtype=torch.int64)
+    pos = torch.zeros(2, dtype=torch.int64)
+
+    # During CUDA-graph capture (pending_decode_embeds is None), decode still binds the static buffer.
+    model.forward(ids, pos, decode_batch)  # type: ignore[arg-type]
+    assert seen_embeds[-1] is not None
+    assert seen_embeds[-1].data_ptr() == buf_ptr
+    assert seen_embeds[-1].shape == (2, 16)
+
+    # Live decode copies in-place into the static buffer and keeps the same GPU/CPU pointer.
+    live_embeds = torch.full((2, 16), 2.25)
+    model.set_decode_input_embeds(live_embeds)
+    assert model.pending_decode_embeds is model.decode_embeds_buffer
+    assert model.decode_embeds_buffer.data_ptr() == buf_ptr
+    assert torch.allclose(model.decode_embeds_buffer[:2], live_embeds)
+
+    model.forward(ids, pos, decode_batch)  # type: ignore[arg-type]
+    assert seen_embeds[-1] is not None
+    assert seen_embeds[-1].data_ptr() == buf_ptr
+    assert torch.allclose(seen_embeds[-1], live_embeds)
+
+    # Extend/prefill passes explicit projected input_embeds through untouched.
+    prefill_embeds = torch.full((2, 16), 1.5)
+    model.forward(ids, pos, extend_batch, input_embeds=prefill_embeds)  # type: ignore[arg-type]
+    assert seen_embeds[-1] is prefill_embeds
+
+
 def test_post_im_end_talker_speaking_keeps_yield_window_open() -> None:
     """Yield evaluation stays active past im_end while Stage 2 Talker is still speaking."""
     spec = make_test_spec(hidden_size=32, encoder_dim=16)
