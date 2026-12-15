@@ -330,19 +330,32 @@ class AmphionLiveQwen35ForCausalLM(Qwen3_5ForCausalLM):
         )
 
     def load_weights(self, weights: Iterable[tuple[str, torch.Tensor]]) -> set[str]:
-        """Normalize HF model.language_model.* keys and skip duplex_heads.safetensors."""
+        """Normalize HF model.language_model.* keys, load quantized lm_head scales, and skip duplex_heads.safetensors."""
+        from sglang.srt.model_loader.weight_utils import default_weight_loader
+
         language_model_prefix = "model.language_model."
+        params_dict = dict(self.named_parameters())
+        extra_loaded: set[str] = set()
 
         def normalized_weights() -> Iterable[tuple[str, torch.Tensor]]:
             for name, loaded_weight in weights:
                 if is_duplex_head_weight_name(name):
                     continue
+                elif name.startswith("lm_head.") and name != "lm_head.weight":
+                    if not self.config.tie_word_embeddings and name in params_dict:
+                        param = params_dict[name]
+                        loader = getattr(
+                            param, "weight_loader", default_weight_loader
+                        )
+                        loader(param, loaded_weight)
+                        extra_loaded.add(name)
                 elif name.startswith(language_model_prefix):
                     yield f"model.{name[len(language_model_prefix) :]}", loaded_weight
                 else:
                     yield name, loaded_weight
 
         loaded_params = super().load_weights(normalized_weights())
+        loaded_params.update(extra_loaded)
         if "model.embed_tokens.weight" not in loaded_params:
             raise RuntimeError(
                 "AmphionLiveQwen35ForCausalLM failed to load model.embed_tokens.weight"
