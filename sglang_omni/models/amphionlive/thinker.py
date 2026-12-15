@@ -2100,6 +2100,10 @@ class AmphionLiveThinkerAdapter(ARSessionAdapter):
             system_ids=system_ids,
             prev_token_id=self.spec.pad_token_id,
             idle_pause=idle_pause,
+            is_idle_paused=idle_pause,
+            quiet_frames_since_reply=(
+                (IDLE_PAUSE_QUIET_FRAMES + 1) if idle_pause else 0
+            ),
             replay_barge_in=replay_barge_in,
             replay_max_frames=replay_max_frames,
             max_tool_tokens=max_tool_tokens,
