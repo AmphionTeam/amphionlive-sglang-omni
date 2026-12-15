@@ -49,7 +49,7 @@ TALKER_GPU_MEMORY_FRACTION = 0.25
 FLASH_TTS_OUTPUT_SAMPLE_RATE_HZ = 24000
 
 TalkerBackendKind = Literal["native_dots", "flash_tts"]
-QuantizationKind = Literal["awq", "gptq", "fp8", "w4a16"]
+QuantizationKind = Literal["awq", "gptq", "fp8", "w4a16", "modelopt_fp4", "modelopt_mixed"]
 OutputSampleRateHz = Literal[24000, 48000]
 
 
@@ -249,6 +249,8 @@ class AmphionLivePipelineConfig(PipelineConfig):
             }
             if self.quantization is not None:
                 server_args_overrides["quantization"] = self.quantization
+                if self.quantization in ("modelopt_fp4", "modelopt_mixed"):
+                    server_args_overrides["fp4_gemm_runner_backend"] = "flashinfer_cutlass"
             else:
                 pass
             return {
